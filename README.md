@@ -26,6 +26,14 @@ Android may warn that the app is from an unknown source; allow installation for 
 
 ![moderator](docs/screenshots/moderator.png)
 
+
+## نسخة الويب / Web version
+
+<https://whoamiofficial-app.github.io/who-am-i-app/>
+
+نفس المحتوى يفتح في متصفح الموبايل (سفاري أو كروم) من غير تثبيت، ومن الممكن إضافته للشاشة الرئيسية.
+On the web, comments, saved bookings and ad requests live in that browser on that device, and the moderator passphrase is set and kept locally in that browser. Nothing is sent to a server.
+
 ## الأقسام / Sections
 
 - مكتبة الفيديوهات: 58 فيديو في 7 أقسام مع بحث.
