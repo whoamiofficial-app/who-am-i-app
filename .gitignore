@@ -1,0 +1,3 @@
+app/keystore.jks
+*.jks
+build/
