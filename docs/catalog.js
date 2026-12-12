@@ -67,6 +67,24 @@ window.CATALOG = {
      "channel": "Kati Morton",
      "secs": 767,
      "views": 147192
+    },
+    {
+     "id": "7659339646379232533",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@emaddefrawy/video/7659339646379232533",
+     "title": "سمات الشخصية النرجسية",
+     "channel": "@emaddefrawy · د. عماد الدفراوي · أخصائي نفسي وأسري",
+     "secs": 195,
+     "views": 253900
+    },
+    {
+     "id": "7406392594302864641",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@al_refa3e/video/7406392594302864641",
+     "title": "كيف يهزمك النرجسي؟",
+     "channel": "@al_refa3e · سعد الرفاعي · علاقات وسلوك",
+     "secs": 60,
+     "views": 6900000
     }
    ]
   },
@@ -130,6 +148,24 @@ window.CATALOG = {
      "channel": "سراج القلوب",
      "secs": 1491,
      "views": 1177052
+    },
+    {
+     "id": "7517282843601489160",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@dr.almassoud/video/7517282843601489160",
+     "title": "هل يشفى المريض النفسي؟",
+     "channel": "@dr.almassoud · د. مصطفى المسعود · استشاري ومعالج نفسي",
+     "secs": 49,
+     "views": 136800
+    },
+    {
+     "id": "7352938659244494113",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mind.podcaste/video/7352938659244494113",
+     "title": "الأخذ والعطاء هو الحب الحقيقي · د. الهنوف الحقيل",
+     "channel": "@mind.podcaste · بودكاست ليش",
+     "secs": 59,
+     "views": 7000000
     }
    ]
   },
@@ -193,6 +229,24 @@ window.CATALOG = {
      "channel": "Twin-Flame Insights",
      "secs": 4539,
      "views": 28686
+    },
+    {
+     "id": "7334054568361463045",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@omarfatthy/video/7334054568361463045",
+     "title": "توأم الشعلة في علم النفس",
+     "channel": "@omarfatthy · د. عمر فتحي · أخصائي نفسي إكلينيكي",
+     "secs": 67,
+     "views": 398400
+    },
+    {
+     "id": "7709869663391321362",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mrw8880/video/7709869663391321362",
+     "title": "توأم الشعلة الكوني · الشفاء الروحي",
+     "channel": "@mrw8880 · ثورة وعي",
+     "secs": 474,
+     "views": 13800
     }
    ]
   },
@@ -256,6 +310,15 @@ window.CATALOG = {
      "channel": "Abdelrahman Tharwat",
      "secs": 1449,
      "views": 106966
+    },
+    {
+     "id": "7684767247256030482",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mrw8880/video/7684767247256030482",
+     "title": "توأم الشعلة الكوني · صدمة الشاكرات السفلية",
+     "channel": "@mrw8880 · ثورة وعي",
+     "secs": 511,
+     "views": 13500
     }
    ]
   },
@@ -319,6 +382,24 @@ window.CATALOG = {
      "channel": "مهندس الفكر",
      "secs": 2740,
      "views": 24645
+    },
+    {
+     "id": "7693241407565319476",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mrw8880/video/7693241407565319476",
+     "title": "الانتصار الحقيقي مش في كسب المعركة",
+     "channel": "@mrw8880 · ثورة وعي",
+     "secs": 27,
+     "views": 1332
+    },
+    {
+     "id": "7700377290894527752",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mrw8880/video/7700377290894527752",
+     "title": "صحوة روحية · السلام الداخلي",
+     "channel": "@mrw8880 · ثورة وعي",
+     "secs": 29,
+     "views": 1310
     }
    ]
   },
@@ -389,6 +470,33 @@ window.CATALOG = {
      "channel": "Alia Khafaga - عالية خفاجة",
      "secs": 3393,
      "views": 224029
+    },
+    {
+     "id": "7534270416374828306",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@drahmedharoun.official/video/7534270416374828306",
+     "title": "٥ علامات إنك في علاقة سامة",
+     "channel": "@drahmedharoun.official · د. أحمد هارون · مستشار العلاج النفسي",
+     "secs": 30,
+     "views": 120100
+    },
+    {
+     "id": "7544419511882059025",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@seragldinadel/video/7544419511882059025",
+     "title": "رابطة الصدمة: ليه بنتمسك باللي بيؤذينا؟",
+     "channel": "@seragldinadel · سراج الدين عادل · تحليل العلاقات",
+     "secs": 268,
+     "views": 4500000
+    },
+    {
+     "id": "7691417757748874504",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mrw8880/video/7691417757748874504",
+     "title": "الشفاء الروحي · تشوهات الأنوثة",
+     "channel": "@mrw8880 · ثورة وعي",
+     "secs": 465,
+     "views": 5740
     }
    ]
   },
@@ -452,8 +560,32 @@ window.CATALOG = {
      "channel": "Dr. Sezar",
      "secs": 1031,
      "views": 745958
+    },
+    {
+     "id": "7688437978900843797",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@hadyadell/video/7688437978900843797",
+     "title": "إزاي تفك التعلق بحد؟",
+     "channel": "@hadyadell · هدى عادل",
+     "secs": 105,
+     "views": 600000
+    },
+    {
+     "id": "7681931393181502738",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mrw8880/video/7681931393181502738",
+     "title": "افهمي نفسك · احمي حدودك",
+     "channel": "@mrw8880 · ثورة وعي",
+     "secs": 578,
+     "views": 2695
     }
    ]
+  },
+  {
+   "id": "tiktok",
+   "title": "تيك توك",
+   "desc": "مقاطع تيك توك مختارة عن الوعي والشفاء والتعلق",
+   "videos": []
   }
  ]
 };
