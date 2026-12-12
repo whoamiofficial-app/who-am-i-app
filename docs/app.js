@@ -739,6 +739,12 @@
     }
   };
   window.addEventListener('hashchange', render);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden' && MOD.token) {
+      modLock();
+      if ((location.hash || '').indexOf('#/mod') === 0) render();
+    }
+  });
 
   try { document.title = B.name; } catch (e) { }
   loadDB();
