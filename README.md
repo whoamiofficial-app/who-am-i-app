@@ -1,13 +1,13 @@
 # من أكون · who am i
 
-تطبيق أندرويد لمكتبة فيديوهات عن علم النفس، أنماط الاضطرابات الشخصية وعلاجها، توائم الروح والشعلة، الانعكاسات، التشافي والتعافي من العلاقات السامة، وفك التعلق.
+تطبيق أندرويد لمكتبة فيديوهات عن علم النفس، أنماط الاضطرابات الشخصية وعلاجها، الانعكاسات، التشافي والتعافي من العلاقات السامة، وفك التعلق.
 مع أقسام لحجز الجلسات والإعلان، ومنطقة مشرفة محمية بكلمة سر.
 
-An Android app: a curated video library on psychology, personality-disorder patterns, twin flames, reflections, healing from toxic relationships and detaching, with session booking, advertising, and a passphrase-protected moderator area.
+An Android app: a curated video library on psychology, personality-disorder patterns, reflections, healing from toxic relationships and detaching, with session booking, advertising, and a passphrase-protected moderator area.
 
 ## المحتوى / Content
 
-- 58 فيديو عربي (وبعض الفيديوهات الإنجليزية من متخصصين) موزعة على 7 أقسام.
+- 51 فيديو عربي (وبعض الفيديوهات الإنجليزية من متخصصين) موزعة على 5 أقسام، مع قسم يجمع مقاطع تيك توك.
 - الفيديوهات تُعرض من يوتيوب داخل التطبيق، وملكيتها لأصحابها. التطبيق لا ينزّل أو يعيد نشر أي فيديو.
 - Videos are shown as YouTube embeds and remain the property of their creators.
 
@@ -36,7 +36,7 @@ On the web, comments, saved bookings and ad requests live in that browser on tha
 
 ## الأقسام / Sections
 
-- مكتبة الفيديوهات: 58 فيديو في 7 أقسام مع بحث.
+- مكتبة الفيديوهات: 51 فيديو في 5 أقسام مع بحث، وقسم تيك توك.
 - احجز جلسة: دعم نفسي، استشارة فردية، جلسة توعية.
 - أعلن معنا: ثلاث باقات وطلب إعلان.
 - الإعدادات: منطقة المشرفة المحمية بكلمة سر.
