@@ -80,8 +80,19 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
-  function thumb(id, big) {
-    return 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/' + (big ? 'hqdefault' : 'mqdefault') + '.jpg';
+  function isTT(v) { return !!v && v.platform === 'tiktok'; }
+  function watchUrl(v) {
+    if (!v) return '';
+    if (isTT(v)) return v.url || ('https://www.tiktok.com/@i/video/' + encodeURIComponent(v.id));
+    return 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
+  }
+  function ttSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' +
+      '<path d="M16.5 3c.3 1.9 1.4 3.2 3.3 3.5v2.6c-1.2.1-2.4-.2-3.4-.9v5.9c0 3.2-2.1 5.3-5 5.3-2.7 0-4.7-1.9-4.7-4.5 0-2.7 2.1-4.6 5-4.4v2.7c-1.4-.3-2.4.4-2.4 1.6 0 1.1.9 1.9 2.1 1.9 1.3 0 2.2-1 2.2-2.5V3h2.9z"/></svg>';
+  }
+  function thumbHTML(v, big) {
+    if (isTT(v)) return '<div class="ttthumb">' + ttSvg() + '<span class="plabel">تيك توك</span></div>';
+    return '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/' + (big ? 'hqdefault' : 'mqdefault') + '.jpg" alt="">';
   }
 
   /* ---------------- catalog ---------------- */
@@ -99,10 +110,15 @@
     return out.filter(function (v) { return DB.hidden.indexOf(v.id) === -1; });
   }
   function allVideos() {
-    var out = [];
+    var out = [], seen = {};
     TOPICS.forEach(function (t) { out = out.concat(videosOf(t.id)); });
-    return out;
+    return out.filter(function (v) {
+      if (seen[v.id]) return false;
+      seen[v.id] = 1;
+      return true;
+    });
   }
+  function tiktokVideos() { return allVideos().filter(isTT); }
   function findVideo(id) {
     var all = allVideos();
     for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
@@ -119,6 +135,33 @@
     if (m) return m[1];
     if (/^[A-Za-z0-9_-]{6,20}$/.test(input)) return input;
     return '';
+  }
+
+  function ttIdFrom(input) {
+    if (!input) return null;
+    input = input.trim();
+    var m = input.match(/tiktok\.com\/@([^\/\s?]+)\/video\/(\d{15,25})/);
+    if (m) return { id: m[2], handle: m[1] };
+    m = input.match(/tiktok\.com\/[^\s]*?video\/(\d{15,25})/);
+    if (m) return { id: m[1], handle: '' };
+    if (/^\d{15,25}$/.test(input)) return { id: input, handle: '' };
+    return null;
+  }
+  function parseVideoInput(input) {
+    if (!input) return null;
+    if (/tiktok/i.test(input)) {
+      var t = ttIdFrom(input);
+      if (!t) return null;
+      return {
+        platform: 'tiktok',
+        id: t.id,
+        url: 'https://www.tiktok.com/' + (t.handle ? '@' + t.handle + '/' : '') + 'video/' + t.id,
+        channel: t.handle ? '@' + t.handle : ''
+      };
+    }
+    var y = ytIdFrom(input);
+    if (!y) return null;
+    return { platform: 'youtube', id: y, url: 'https://www.youtube.com/watch?v=' + y, channel: '' };
   }
 
   /* ---------------- moderator session ---------------- */
@@ -180,14 +223,14 @@
 
     if (featured) {
       html += '<a class="hero" href="#/w/' + esc(featured.id) + '">' +
-        '<img src="' + thumb(featured.id, true) + '" alt="">' +
+        thumbHTML(featured, true) +
         '<div class="ov"><b>' + esc(featured.title) + '</b>' +
         '<small>' + esc(featured.topicTitle) + ' · ' + esc(featured.channel || '') + '</small></div></a>';
     }
 
     html += '<div class="catgrid" style="margin-top:14px">';
     TOPICS.forEach(function (t) {
-      var n = videosOf(t.id).length;
+      var n = (t.id === 'tiktok') ? tiktokVideos().length : videosOf(t.id).length;
       html += '<a class="cat" href="#/t/' + esc(t.id) + '">' +
         '<span class="cnt">' + n + ' فيديو</span>' +
         '<b>' + esc(t.title) + '</b><span>' + esc(t.desc) + '</span></a>';
@@ -206,7 +249,7 @@
 
   function vrow(v) {
     return '<a class="vrow" href="#/w/' + esc(v.id) + '">' +
-      '<div class="thumb"><img src="' + thumb(v.id) + '" alt=""><span class="dur">' + dur(v.secs) + '</span></div>' +
+      '<div class="thumb">' + thumbHTML(v) + (v.secs ? '<span class="dur">' + dur(v.secs) + '</span>' : '') + '</div>' +
       '<div class="meta"><b>' + esc(v.title) + '</b>' +
       '<small>' + esc(v.channel || '') + ' · ' + views(v.views) + '</small></div></a>';
   }
@@ -214,7 +257,7 @@
   function screenTopic(id) {
     var t = topicById(id);
     if (!t) return appbar(B.name) + '<div class="wrap"><div class="empty">القسم غير موجود</div></div>';
-    var vs = videosOf(id);
+    var vs = (id === 'tiktok') ? tiktokVideos() : videosOf(id);
     var html = appbar(t.title, vs.length + ' فيديو');
     html += '<div class="wrap"><div class="tagline" style="margin-bottom:12px">' + esc(t.desc) + '</div>';
     html += vs.length ? vs.map(vrow).join('') : '<div class="empty">لا يوجد فيديوهات في هذا القسم بعد</div>';
@@ -227,14 +270,22 @@
     if (!v) return appbar(B.name) + '<div class="wrap"><div class="empty">الفيديو غير متاح</div></div>';
     var cs = commentsFor(vid);
     var html = appbar(v.topicTitle, v.channel || '');
-    html += '<div class="player"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vid) +
-      '?rel=0&playsinline=1&modestbranding=1&hl=ar" allow="encrypted-media; picture-in-picture; fullscreen" ' +
-      'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    if (isTT(v)) {
+      html += '<div class="player tt"><iframe src="https://www.tiktok.com/player/v1/' + encodeURIComponent(v.id) +
+        '?embed_from=oembed&music_info=1&description=1&autoplay=1&muted=1&rel=0" ' +
+        'allow="encrypted-media; picture-in-picture; fullscreen; autoplay; clipboard-write" ' +
+        'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    } else {
+      html += '<div class="player"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vid) +
+        '?rel=0&playsinline=1&modestbranding=1&hl=ar" allow="encrypted-media; picture-in-picture; fullscreen" ' +
+        'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    }
     html += '<div class="watchmeta">';
     html += '<h2>' + esc(v.title) + '</h2>';
-    html += '<div class="m">' + esc(v.channel || '') + ' · ' + dur(v.secs) + ' · ' + views(v.views) + '</div>';
+    html += '<div class="m">' + esc(v.channel || '') + (v.secs ? ' · ' + dur(v.secs) : '') +
+      (v.views ? ' · ' + views(v.views) : '') + '</div>';
     html += '<div class="actions">' +
-      '<button class="btn" data-act="yt" data-id="' + esc(vid) + '">افتح على يوتيوب</button>' +
+      '<button class="btn" data-act="yt" data-id="' + esc(vid) + '">' + (isTT(v) ? 'افتح على تيك توك' : 'افتح على يوتيوب') + '</button>' +
       '<button class="btn" data-act="share" data-id="' + esc(vid) + '">مشاركة</button>' +
       '<button class="btn" data-act="copy" data-id="' + esc(vid) + '">نسخ الرابط</button>' +
       '</div></div>';
@@ -312,7 +363,7 @@
     html += '<div class="card"><h3>مشاركة التطبيق</h3><p>ابعت لينك التطبيق لأي حد.</p>' +
       '<div class="actions"><button class="btn small" data-act="shareapp">مشاركة</button></div></div>';
     html += '<div class="card"><h3>عن التطبيق</h3>' +
-      '<p>مكتبة فيديوهات عن علم النفس، أنماط الاضطرابات الشخصية، توائم الروح والشعلة، الانعكاسات، التشافي وفك التعلق.</p>' +
+      '<p>مكتبة فيديوهات عن علم النفس، أنماط الاضطرابات الشخصية وعلاجها، الانعكاسات، التشافي والتعافي من العلاقات السامة، وفك التعلق.</p>' +
       '<div class="hr"></div>' +
       '<div class="kv"><span>الإصدار</span><b>' + esc(B.version) + '</b></div>' +
       '<div class="kv"><span>التواصل</span><b>' + esc(B.email) + '</b></div></div>';
@@ -348,13 +399,20 @@
     return '<button class="' + (MOD.tab === id ? 'on' : '') + '" data-act="modtab" data-tab="' + id + '">' + label + '</button>';
   }
 
+  function lockSvg() {
+    return '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FF6FA5" stroke-width="1.6" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="4" y="10" width="16" height="11" rx="3"></rect>' +
+      '<path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.5" r="1.6"></circle>' +
+      '</svg>';
+  }
   function screenGate() {
     var has = false;
     try { has = !!NATIVE.hasPass(); } catch (e) { has = false; }
     var html = appbar('منطقة المشرفة', 'دخول خاص');
     html += '<div class="wrap"><div class="lock">';
     if (!has) {
-      html += '<div class="big">🔐</div><h2 style="margin:0 0 6px">اعملي كلمة سر المشرفة</h2>' +
+      html += '<div class="big">' + lockSvg() + '</div><h2 style="margin:0 0 6px">اعملي كلمة سر المشرفة</h2>' +
         '<p class="tagline" style="margin-bottom:14px">دي أول مرة تفتحي فيها المنطقة دي. الكلمة بتتخزن مشفرة على الجهاز ومحدش يقدر يشوفها، حتى أنا.</p>';
       html += '<form data-form="setpass">' +
         '<div class="field"><label>كلمة السر (6 حروف على الأقل)</label><input name="p1" type="password" required minlength="6" autocomplete="new-password"></div>' +
@@ -362,7 +420,7 @@
         '<button class="btn primary" type="submit" style="width:100%;justify-content:center">حفظ وفتح المنطقة</button></form>';
       html += '<div class="note" style="margin-top:14px;text-align:right">احفظي الكلمة في مكان آمن. لو نسيتيها، الطريقة الوحيدة للدخول تاني هي مسح بيانات التطبيق، وده بيمسح كل سجلاتك.</div>';
     } else {
-      html += '<div class="big">🔒</div><h2 style="margin:0 0 6px">كلمة سر المشرفة</h2>' +
+      html += '<div class="big">' + lockSvg() + '</div><h2 style="margin:0 0 6px">كلمة سر المشرفة</h2>' +
         '<p class="tagline" style="margin-bottom:14px">ادخلي كلمة السر للوصول إلى لوحة التحكم.</p>';
       html += '<form data-form="unlock">' +
         '<div class="field"><label>كلمة السر</label><input name="p" type="password" required autocomplete="current-password"></div>' +
@@ -429,10 +487,12 @@
       '<div class="field"><label>القسم</label><select name="topic">' +
       TOPICS.map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.title) + '</option>'; }).join('') +
       '</select></div>' +
-      '<div class="field"><label>لينك يوتيوب أو رقم الفيديو</label><input name="url" required placeholder="https://youtu.be/..."></div>' +
+      '<div class="field"><label>لينك يوتيوب أو تيك توك أو رقم الفيديو</label><input name="url" required placeholder="https://youtu.be/... أو https://www.tiktok.com/@user/video/..."></div>' +
       '<div class="field"><label>عنوان الفيديو</label><input name="title" required maxlength="120"></div>' +
       '<div class="field"><label>اسم القناة (اختياري)</label><input name="channel" maxlength="60"></div>' +
-      '<button class="btn primary" type="submit">إضافة</button></form></div>';
+      '<button class="btn primary" type="submit">إضافة</button>' +
+      '<div class="note" style="margin-top:10px">لينك تيك توك لازم يكون بالشكل الكامل (tiktok.com/@user/video/...). الروابط المختصرة vm.tiktok.com مش بتشتغل.</div>' +
+      '</form></div>';
 
     TOPICS.forEach(function (t) {
       var list = videosOf(t.id);
@@ -441,7 +501,7 @@
       if (!list.length) html += '<div class="empty">لا يوجد فيديوهات</div>';
       list.forEach(function (v) {
         html += '<div class="vrow" style="cursor:default">' +
-          '<div class="thumb"><img src="' + thumb(v.id) + '" alt=""></div>' +
+          '<div class="thumb">' + thumbHTML(v) + '</div>' +
           '<div class="meta"><b>' + esc(v.title) + '</b><small>' + esc(v.channel || '') + '</small>' +
           '<div class="actions"><button class="btn small" data-act="hidevid" data-id="' + esc(v.id) + '">إخفاء</button>' +
           (v.custom ? '<button class="btn small danger" data-act="delvideo" data-id="' + esc(v.id) + '">حذف</button>' : '') +
@@ -514,16 +574,16 @@
     var act = el.getAttribute('data-act');
     var id = el.getAttribute('data-id');
 
-    if (act === 'yt') { ev.preventDefault(); openExt(ytLink(id)); }
+    if (act === 'yt') { ev.preventDefault(); openExt(watchUrl(findVideo(id))); }
     if (act === 'share') {
       ev.preventDefault();
       var v = findVideo(id);
-      var txt = (v ? v.title + '\n' : '') + ytLink(id);
+      var txt = (v ? v.title + '\n' : '') + watchUrl(v);
       try { NATIVE ? NATIVE.share(txt) : toast('غير متاح'); } catch (e) { }
     }
     if (act === 'copy') {
       ev.preventDefault();
-      var link = ytLink(id);
+      var link = watchUrl(findVideo(id));
       try {
         var ta = document.createElement('textarea');
         ta.value = link; document.body.appendChild(ta); ta.select();
@@ -588,6 +648,12 @@
     }
   });
 
+  function withMaybe(fn, ok, err) {
+    var v;
+    try { v = fn(); } catch (e) { if (err) err(e); return; }
+    if (v && typeof v.then === 'function') { v.then(ok, function (e) { if (err) err(e); }); }
+    else ok(v);
+  }
   function openExt(url) {
     var ok = false;
     try { ok = NATIVE ? NATIVE.openUrl(url) : false; } catch (e) { ok = false; }
@@ -635,43 +701,50 @@
 
     if (kind === 'setpass') {
       if (f.p1 !== f.p2) { toast('كلمتا السر غير متطابقتين'); return; }
-      var r = '';
-      try { r = NATIVE.setPass(f.p1); } catch (e) { r = 'ERR'; }
-      if (r && r.length > 20) { MOD.token = r; toast('تم إنشاء كلمة السر'); render(); }
-      else if (r === 'SHORT') toast('كلمة السر قصيرة');
-      else if (r === 'EXISTS') { toast('في كلمة سر موجودة بالفعل'); render(); }
-      else toast('تعذر الحفظ، حاولي تاني');
+      withMaybe(function () { return NATIVE.setPass(f.p1); }, function (r) {
+        if (r && String(r).length > 20) { MOD.token = r; toast('تم إنشاء كلمة السر'); render(); }
+        else if (r === 'SHORT') toast('كلمة السر قصيرة');
+        else if (r === 'EXISTS') { toast('في كلمة سر موجودة بالفعل'); render(); }
+        else toast('تعذر الحفظ، حاولي تاني');
+      }, function () { toast('تعذر الحفظ، حاولي تاني'); });
       return;
     }
 
     if (kind === 'unlock') {
-      var res = '';
-      try { res = NATIVE.unlock(f.p); } catch (e) { res = 'ERR'; }
-      if (res && res.indexOf('BAD:') === 0) { toast('كلمة السر غلط. باقي ' + res.split(':')[1] + ' محاولات'); return; }
-      if (res && res.indexOf('WAIT:') === 0) { toast('محاولات كثيرة. استني ' + res.split(':')[1] + ' ثانية'); return; }
-      if (res && res.indexOf('NOPASS') === 0) { toast('مفيش كلمة سر، اعملي واحدة'); render(); return; }
-      if (res && res.length > 20) { MOD.token = res; MOD.tab = 'overview'; toast('أهلاً بيكي'); render(); return; }
-      toast('تعذر الدخول');
+      withMaybe(function () { return NATIVE.unlock(f.p); }, function (res) {
+        res = res || '';
+        if (res.indexOf('BAD:') === 0) { toast('كلمة السر غلط. باقي ' + res.split(':')[1] + ' محاولات'); return; }
+        if (res.indexOf('WAIT:') === 0) { toast('محاولات كثيرة. استني ' + res.split(':')[1] + ' ثانية'); return; }
+        if (res.indexOf('NOPASS') === 0) { toast('مفيش كلمة سر، اعملي واحدة'); render(); return; }
+        if (res.length > 20) { MOD.token = res; MOD.tab = 'overview'; toast('أهلاً بيكي'); render(); return; }
+        toast('تعذر الدخول');
+      }, function () { toast('تعذر الدخول'); });
       return;
     }
 
     if (kind === 'changepass') {
       if (f.p1 !== f.p2) { toast('كلمتا السر غير متطابقتين'); return; }
-      var r2 = '';
-      try { r2 = NATIVE.changePass(f.old, f.p1); } catch (e) { r2 = 'ERR'; }
-      if (r2 === 'OK') { form.reset(); toast('تم تغيير كلمة السر'); }
-      else if (r2 === 'SHORT') toast('الجديدة قصيرة (6 على الأقل)');
-      else if (r2 && r2.indexOf('BAD:') === 0) toast('كلمة السر الحالية غلط');
-      else toast('تعذر التغيير');
+      withMaybe(function () { return NATIVE.changePass(f.old, f.p1); }, function (r2) {
+        if (r2 === 'OK') { form.reset(); toast('تم تغيير كلمة السر'); }
+        else if (r2 === 'SHORT') toast('الجديدة قصيرة (6 على الأقل)');
+        else if (r2 && String(r2).indexOf('BAD:') === 0) toast('كلمة السر الحالية غلط');
+        else toast('تعذر التغيير');
+      }, function () { toast('تعذر التغيير'); });
       return;
     }
 
     if (kind === 'addvideo') {
       if (!modActive()) return;
-      var vid = ytIdFrom(f.url);
-      if (!vid) { toast('اللينك غير صالح'); return; }
-      DB.custom.push({ id: vid, title: f.title, channel: f.channel || '', secs: 0, views: 0, topic: f.topic, added: Date.now() });
-      var hi = DB.hidden.indexOf(vid);
+      var parsed = parseVideoInput(f.url);
+      if (!parsed) { toast('اللينك غير صالح'); return; }
+      if (f.topic === 'tiktok' && parsed.platform !== 'tiktok') { toast('قسم تيك توك للينكات تيك توك بس'); return; }
+      var entry = {
+        id: parsed.id, title: f.title, channel: f.channel || parsed.channel || '',
+        secs: 0, views: 0, topic: f.topic, added: Date.now()
+      };
+      if (parsed.platform === 'tiktok') { entry.platform = 'tiktok'; entry.url = parsed.url; }
+      DB.custom.push(entry);
+      var hi = DB.hidden.indexOf(parsed.id);
       if (hi >= 0) DB.hidden.splice(hi, 1);
       saveDB(); form.reset(); toast('تم إضافة الفيديو'); render();
       return;
@@ -725,6 +798,12 @@
     }
   };
   window.addEventListener('hashchange', render);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden' && MOD.token) {
+      modLock();
+      if ((location.hash || '').indexOf('#/mod') === 0) render();
+    }
+  });
 
   try { document.title = B.name; } catch (e) { }
   loadDB();

@@ -67,6 +67,24 @@ window.CATALOG = {
      "channel": "Kati Morton",
      "secs": 767,
      "views": 147192
+    },
+    {
+     "id": "7659339646379232533",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@emaddefrawy/video/7659339646379232533",
+     "title": "سمات الشخصية النرجسية",
+     "channel": "@emaddefrawy · د. عماد الدفراوي · أخصائي نفسي وأسري",
+     "secs": 195,
+     "views": 253900
+    },
+    {
+     "id": "7406392594302864641",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@al_refa3e/video/7406392594302864641",
+     "title": "كيف يهزمك النرجسي؟",
+     "channel": "@al_refa3e · سعد الرفاعي · علاقات وسلوك",
+     "secs": 60,
+     "views": 6900000
     }
    ]
   },
@@ -130,132 +148,24 @@ window.CATALOG = {
      "channel": "سراج القلوب",
      "secs": 1491,
      "views": 1177052
-    }
-   ]
-  },
-  {
-   "id": "twinflames",
-   "title": "توائم الروح",
-   "desc": "علامات توأم الروح ومراحل الرابط الروحي",
-   "videos": [
-    {
-     "id": "4L2Rvgv8Jcg",
-     "title": "كارل يونغ: 3 طرق خفية يعرّفك الله بها على توأم روحك دون أن تدرك",
-     "channel": "مرآة العقل",
-     "secs": 638,
-     "views": 68675
     },
     {
-     "id": "ooWBr-HTRHo",
-     "title": "علامات قويه جدا هتخليك تعرف من هو توأم روحك | توأم الروح",
-     "channel": "مدرب الحياة_ mohamed tarek",
-     "secs": 369,
-     "views": 61886
+     "id": "7517282843601489160",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@dr.almassoud/video/7517282843601489160",
+     "title": "هل يشفى المريض النفسي؟",
+     "channel": "@dr.almassoud · د. مصطفى المسعود · استشاري ومعالج نفسي",
+     "secs": 49,
+     "views": 136800
     },
     {
-     "id": "9zIg45M1krE",
-     "title": "توأم الروح - ١٠ إشارات علمية تؤكد هذه الأسطورة",
-     "channel": "خلود Khouloud",
-     "secs": 646,
-     "views": 91715
-    },
-    {
-     "id": "GX8J4YBHLQk",
-     "title": "الزوهري و توأم الروح! لماذا هذا اللقاء نادر لكنه مصيري؟ رابط روحي يتجاوز الزمن و المسافات!",
-     "channel": "مملكة النور ",
-     "secs": 816,
-     "views": 28949
-    },
-    {
-     "id": "roFdrUxaFdg",
-     "title": "متى تلتقي بتؤام روحك",
-     "channel": "كوتش سلمان صالح",
-     "secs": 589,
-     "views": 58015
-    },
-    {
-     "id": "We2_AkLZ2Ps",
-     "title": "توأم الروح و توأم الشعلة - ما الفرق بينهما؟ وما هي علامات كل منهما؟ التفسير الروحي العميق لأصلهما",
-     "channel": "د. نواف الشبلي - البعد الخامس",
-     "secs": 1568,
-     "views": 135590
-    },
-    {
-     "id": "6yoHomQb5JY",
-     "title": "الفرق بين توأم الروح وتوأم الشعلة♥️ اهم علاماتهم وهل يتزوجوا فى النهاية♥️؟",
-     "channel": "Mohamed Abu Zaid _محمد أبو زيد",
-     "secs": 557,
-     "views": 67041
-    },
-    {
-     "id": "CkvBKS3UVYs",
-     "title": "8 Twin Flame STAGES || The Complete Journey to Union",
-     "channel": "Twin-Flame Insights",
-     "secs": 4539,
-     "views": 28686
-    }
-   ]
-  },
-  {
-   "id": "flame",
-   "title": "الشعلة",
-   "desc": "رحلة توأم الشعلة من البداية للاتحاد",
-   "videos": [
-    {
-     "id": "oukjH4xu2u8",
-     "title": "تؤام الروح الشعله",
-     "channel": "كوتش سلمان صالح",
-     "secs": 593,
-     "views": 39247
-    },
-    {
-     "id": "UmOrOn7KWjc",
-     "title": "توأم الشعلة :  الحقيقة وراء قصتهم من البداية حتي الاتحاد",
-     "channel": "Soul&Mind الروح والعقل",
-     "secs": 746,
-     "views": 77760
-    },
-    {
-     "id": "M2A5k3FF_Qc",
-     "title": "كيف نفهم توأم الشعلة | Twin Flame",
-     "channel": "صالح ابو طويلة",
-     "secs": 981,
-     "views": 23888
-    },
-    {
-     "id": "_SQacwF400s",
-     "title": "علامات مميزه لتؤم الشعله❤️ علامات تؤكد لك أنك في علاقه تؤم الشعله 🌞",
-     "channel": "Queen of The Nile Night Owl spiritual",
-     "secs": 370,
-     "views": 183036
-    },
-    {
-     "id": "ms3HbunXlGU",
-     "title": "أخطر وأهم فيديو في قناتي عن علاقة توأم الشعلة+ نصائح في رحلة الوعي",
-     "channel": "Fayrouz Khoury",
-     "secs": 1807,
-     "views": 28950
-    },
-    {
-     "id": "Uu6fP4l1ID8",
-     "title": "مقابلة د. إيهاب حمارنة عن الرابط الروحي في العلاقات | توأم الروح وتوأم الشعلة",
-     "channel": "Dr. Ehab Hamarneh / رسالة كن انت",
-     "secs": 4271,
-     "views": 203949
-    },
-    {
-     "id": "KCdLmcJUOMs",
-     "title": "توءم الشعله - مراحل علاقه توءم الشعله و كيف تتاءكد انك في علاقه توءم الشعله",
-     "channel": "Queen of The Nile Night Owl spiritual",
-     "secs": 2130,
-     "views": 109142
-    },
-    {
-     "id": "77cK5Xs2Yfc",
-     "title": "علامات حقيقيه تؤكد لك انك فعلا فى علاقه تؤام شعله وأنواع الاتصال المختلفه بينكم والتواصل الروحى ❤❤",
-     "channel": "Abdelrahman Tharwat",
-     "secs": 1449,
-     "views": 106966
+     "id": "7352938659244494113",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mind.podcaste/video/7352938659244494113",
+     "title": "الأخذ والعطاء هو الحب الحقيقي · د. الهنوف الحقيل",
+     "channel": "@mind.podcaste · بودكاست ليش",
+     "secs": 59,
+     "views": 7000000
     }
    ]
   },
@@ -319,6 +229,15 @@ window.CATALOG = {
      "channel": "مهندس الفكر",
      "secs": 2740,
      "views": 24645
+    },
+    {
+     "id": "7693241407565319476",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mrw8880/video/7693241407565319476",
+     "title": "الانتصار الحقيقي مش في كسب المعركة",
+     "channel": "@mrw8880 · ثورة وعي",
+     "secs": 27,
+     "views": 1332
     }
    ]
   },
@@ -389,6 +308,24 @@ window.CATALOG = {
      "channel": "Alia Khafaga - عالية خفاجة",
      "secs": 3393,
      "views": 224029
+    },
+    {
+     "id": "7534270416374828306",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@drahmedharoun.official/video/7534270416374828306",
+     "title": "٥ علامات إنك في علاقة سامة",
+     "channel": "@drahmedharoun.official · د. أحمد هارون · مستشار العلاج النفسي",
+     "secs": 30,
+     "views": 120100
+    },
+    {
+     "id": "7544419511882059025",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@seragldinadel/video/7544419511882059025",
+     "title": "رابطة الصدمة: ليه بنتمسك باللي بيؤذينا؟",
+     "channel": "@seragldinadel · سراج الدين عادل · تحليل العلاقات",
+     "secs": 268,
+     "views": 4500000
     }
    ]
   },
@@ -452,8 +389,32 @@ window.CATALOG = {
      "channel": "Dr. Sezar",
      "secs": 1031,
      "views": 745958
+    },
+    {
+     "id": "7688437978900843797",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@hadyadell/video/7688437978900843797",
+     "title": "إزاي تفك التعلق بحد؟",
+     "channel": "@hadyadell · هدى عادل",
+     "secs": 105,
+     "views": 600000
+    },
+    {
+     "id": "7681931393181502738",
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@mrw8880/video/7681931393181502738",
+     "title": "افهمي نفسك · احمي حدودك",
+     "channel": "@mrw8880 · ثورة وعي",
+     "secs": 578,
+     "views": 2695
     }
    ]
+  },
+  {
+   "id": "tiktok",
+   "title": "تيك توك",
+   "desc": "مقاطع تيك توك مختارة عن الوعي والشفاء والتعلق",
+   "videos": []
   }
  ]
 };
