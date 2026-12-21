@@ -23,8 +23,8 @@ Android may warn that the app is from an unknown source; allow installation for 
 |---|---|
 | ![home](docs/screenshots/home.png) | ![video](docs/screenshots/video.png) |
 | ![sessions](docs/screenshots/sessions.png) | ![ads](docs/screenshots/ads.png) |
+| ![tiktok](docs/screenshots/tiktok.png) | ![settings](docs/screenshots/settings.png) |
 
-![moderator](docs/screenshots/moderator.png)
 
 
 ## نسخة الويب / Web version
